@@ -24,6 +24,30 @@
           "value": "这个问题考察当每个顶点至少关联三条边时，离散二部游走能否将一条边的坐标态完美转移到另一条边的坐标态。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty color class gives no edges and cannot supply distinct witnesses. Isolates violate the degree bounds. Time zero is excluded, and exact degree three is included.",
+        "correspondence": {
+          "conclusion": "The proposition asks for witnesses giving equality of the evolved source edge vector and a unit scalar multiple of the destination edge vector.",
+          "correspondence": "Finite vertex indices and a Boolean adjacency give the graph. The two degree counts and shared endpoint conditions give the entries of the two projections. Matrix multiplication and matrix powers implement column evolution, and the equality fixes the transfer direction.",
+          "definitions": "Section 1 uses complex functions on edges, partition projections for the two endpoint classes, and their ordered product of reflections. Section 2 describes the projections using normalized cell indicators.",
+          "hypotheses": "The graph is finite, simple and bipartite in the matrix setting of the paper. Each vertex on either side has degree at least three, and the two edges are distinct with a positive integer step and a unit phase.",
+          "reviewer": "site-review-nyXXb74Qd2y4xdxOAhsEHT-SCoKZvyB-C24mC8c7JLo",
+          "scope": "The target registers the authors’ separate minimum degree existence question. It quantifies graph size, adjacency, edge states, time and phase across the graph model in Section 1.",
+          "source_statement": "The penultimate paragraph of Section 10 on page 26 of arXiv version one asks whether any graph of minimum degree at least three has perfect state transfer in its bipartite walk."
+        },
+        "dependencies": "The source uses the definitions in Sections 1 and 2 and the discrete state convention in Section 10. Lean uses Mathlib for finite indexing, complex norms and matrix operations. The proposition does not rely on the fixed Figure 1 proof.",
+        "domains": "Each finite color class has its own natural size. The edge type consists exactly of pairs whose Boolean entry is true. Matrix entries and edge states are complex, while degrees and the discrete step are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c89ca97b3fa698fdb5ef3e45f23bb6e6a9b6ca6a0409880008abe036f36fac00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6de71210ca93ad3ed9d107f8decc1bbe4115bbab12267fad85e3714b14b83f6"
+        },
+        "nonvacuity": "The complete bipartite graph with three vertices in each part satisfies both degree bounds and admits distinct edges and positive steps to test. The transfer equality remains a substantive condition.",
+        "preparer": "site-publication-65747557018f282c706d5b7bfcdfe4c0f02a4a20",
+        "reviewer": "site-review-nyXXb74Qd2y4xdxOAhsEHT-SCoKZvyB-C24mC8c7JLo",
+        "source_sha256": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27",
+        "target_digest": "d94a6085f310e5192f01af238b327116be32bc4b69922d3742d93b116f260449"
+      },
       "source": {
         "authors": [
           "Qiuting Chen",
@@ -37,7 +61,7 @@
         "revision": "65747557018f282c706d5b7bfcdfe4c0f02a4a20",
         "sha256": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d94a6085f310e5192f01af238b327116be32bc4b69922d3742d93b116f260449"
     }
   }
