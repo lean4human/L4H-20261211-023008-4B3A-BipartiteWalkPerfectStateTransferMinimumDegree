@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023008-4B3A-BipartiteWalkPerfectStateTransferMinimumDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple bipartite graph $G$ of minimum degree at least three, two distinct edges $e,f\\in E(G)$, a positive integer $k$, and a complex number $\\gamma$ with $|\\gamma|=1$ such that\n$$U^k\\mathbf e_e=\\gamma\\mathbf e_f?$$\nHere $U$ is the transition matrix of the bipartite walk on $G$, and $\\mathbf e_e$ and $\\mathbf e_f$ are the coordinate vectors of the two edges in $\\mathbb C^{E(G)}$.",
+          "title": "Perfect state transfer in bipartite walks on graphs of minimum degree at least three",
+          "value": "The question asks whether the discrete bipartite walk can send one edge state perfectly to another when every vertex has at least three incident edges."
+        },
+        "zh": {
+          "statement": "是否存在有限简单二部图 $G$，其最小度至少为三，并存在两条不同的边 $e,f\\in E(G)$、一个正整数 $k$ 和一个模为一的复数 $\\gamma$，使得\n$$U^k\\mathbf e_e=\\gamma\\mathbf e_f?$$\n其中 $U$ 是 $G$ 上二部游走的转移矩阵，$\\mathbf e_e$ 和 $\\mathbf e_f$ 分别是两条边在 $\\mathbb C^{E(G)}$ 中的坐标向量。",
+          "title": "最小度至少为三的二部图上的二部游走能否实现完美态转移",
+          "value": "这个问题考察当每个顶点至少关联三条边时，离散二部游走能否将一条边的坐标态完美转移到另一条边的坐标态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Qiuting Chen",
+          "Chris Godsil",
+          "Mariia Sobchuk",
+          "Hanmeng Zhan"
+        ],
+        "locator": "Hamiltonians of Bipartite Walks, first arXiv version, Section 10, page 26, penultimate paragraph. The transition matrix and discrete evolution are defined in Section 1, page 2.",
+        "path": "README.md",
+        "prior_credit": "Qiuting Chen, Chris Godsil, Mariia Sobchuk and Hanmeng Zhan posed the minimum degree question and supplied the bipartite walk model in Hamiltonians of Bipartite Walks.",
+        "revision": "65747557018f282c706d5b7bfcdfe4c0f02a4a20",
+        "sha256": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27"
+      },
+      "state": "preparing",
+      "target_digest": "d94a6085f310e5192f01af238b327116be32bc4b69922d3742d93b116f260449"
+    }
+  }
 }
