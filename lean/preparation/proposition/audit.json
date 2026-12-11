@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal numeric labels in opposite classes denote distinct vertices. An empty class gives an empty edge subtype.",
+      "clause": "finite-bipartite-graph",
+      "conclusion": "Any finite simple bipartite graph can be encoded by choosing enumerations for its classes, and the subtype recovers precisely its edges.",
+      "definitions": "The two copies of finite indices represent disjoint vertex classes, and each true ordered pair represents one undirected edge between classes.",
+      "dependencies": "The encoding uses Mathlib finite indices and a subtype of pairs. It realizes the edge set of the graph in the paper’s walk definition.",
+      "hypotheses": "Each pair has a single Boolean membership value, which enforces simplicity and permits edges only across the two color classes.",
+      "nonvacuity": "The Boolean function constantly true on two classes of size three yields an edge space of dimension nine and satisfies both degree bounds.",
+      "quantifiers": "The two sizes and the adjacency function are existential, so the proposition ranges over all finite sizes.",
+      "scope_and_credit": "Section 1 introduces the graph model and Section 10 asks for some graph. The frozen statement uses the finite simple graph convention of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree exactly three is permitted on either side. A present vertex of degree zero, one or two fails the bound.",
+      "clause": "degree-bounds",
+      "conclusion": "The two inequalities express that the minimum vertex degree is at least three for every graph that can supply the required edge witnesses.",
+      "definitions": "The two degree functions count true entries in the relevant row and column. Simplicity identifies these counts with the numbers of incident edges.",
+      "dependencies": "Lean obtains the counts by filtering the finite opposite class. The cardinalities agree with the block sizes of the paper’s endpoint partitions.",
+      "hypotheses": "Both bounds apply simultaneously to the chosen graph and are independent of which source and destination edges are selected.",
+      "nonvacuity": "An all-true three by three adjacency has degree three on both sides, so the hypotheses allow the equality case of the lower bound.",
+      "quantifiers": "After choosing the graph, the target checks all vertices on the first side and all vertices on the second side.",
+      "scope_and_credit": "The lower bound is the additional hypothesis of the penultimate paragraph in Section 10, posed by Chen, Godsil, Sobchuk and Zhan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal row and column edges give the inverse incident degree on the diagonal. Edges with distinct first endpoints give a zero entry.",
+      "clause": "first-projection",
+      "conclusion": "Matrix multiplication by the defined projection replaces each edge coordinate by the average over its first-endpoint block, exactly as in the model.",
+      "definitions": "A block is the set of edges incident to one first-class vertex. Averaging the entries over each block gives the orthogonal projection onto block-constant edge functions.",
+      "dependencies": "The block size is the first finite degree count. Section 2 represents the projection by a normalized characteristic matrix times its transpose.",
+      "hypotheses": "The reciprocal branch requires equality of first endpoints. The first degree bound guarantees positive degree, and an edge in that block already guarantees a positive block size.",
+      "nonvacuity": "In the all-true three by three adjacency each first-endpoint cell contains three edges, so diagonal entries and off-diagonal entries within the cell are one third.",
+      "quantifiers": "The entry definition applies to every row edge and every column edge of the chosen graph.",
+      "scope_and_credit": "This clause implements projection P for the first endpoint partition of Sections 1 and 2 with the coefficient determined by the chosen graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges that share only a first endpoint have distinct second endpoints and therefore have a zero entry in the second projection.",
+      "clause": "second-projection",
+      "conclusion": "The second projection sends a vector to the averages on the second-endpoint cells, giving the orthogonal projection specified in the paper.",
+      "definitions": "A second-partition cell consists of edges with the same second endpoint. Its averaging weights are reciprocals of the second degree.",
+      "dependencies": "The second projection depends on the second degree count, obtained from the corresponding column of the Boolean adjacency.",
+      "hypotheses": "The reciprocal is used exactly when the second endpoints agree, and its denominator is positive on any such cell.",
+      "nonvacuity": "A second-endpoint cell in the all-true three by three adjacency contains three edges and yields one third for each entry within that cell.",
+      "quantifiers": "The definition ranges over every pair of edge indices using their endpoints in the second color class.",
+      "scope_and_credit": "This is projection Q for the second endpoint partition in Sections 1 and 2. The two vertex classes need not have uniform degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula applies whether the projections commute or fail to commute. The order is fixed even when the two products happen to agree.",
+      "clause": "transition-operator",
+      "conclusion": "The expression has the exact factor order of Section 1. Applied to a column vector the right-hand factor acts first.",
+      "definitions": "Natural scalar multiplication by two doubles the complex entries. The matrix identity is one, and multiplication composes the two reflections.",
+      "dependencies": "The finite edge subtype supplies the indices for the matrix identity and multiplication. The reflection factors depend only on the two projections.",
+      "hypotheses": "The block averages from both endpoint partitions are orthogonal projections, so the two factors are unitary reflections on the complex edge space.",
+      "nonvacuity": "Both matrices are defined on every eligible graph and their product is a unitary matrix on the edge space.",
+      "quantifiers": "For each graph and its two projections the target builds one matrix before choosing the edge witnesses and the step.",
+      "scope_and_credit": "The frozen target follows the defining product on page 2 of the original paper. The separate printed matrix for Figure 1 is outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target excludes the trivial same-edge identity and time zero. A phase of unit norm is necessarily nonzero.",
+      "clause": "transfer-witnesses",
+      "conclusion": "These conditions make the final equality a claim of transfer between different edge coordinate states at a permitted step.",
+      "definitions": "The edge subtype guarantees that both labels are actual edges. The complex norm supplies the modulus of the phase.",
+      "dependencies": "The positive discrete step comes from Section 10. Section 1 supplies the unit-vector evolution and the measurement convention.",
+      "hypotheses": "The source and destination must be distinct, the step must be positive, and the phase must have modulus one.",
+      "nonvacuity": "A graph with three vertices in each class and all possible edges supplies distinct edges and allows step one and phase one as candidate witnesses.",
+      "quantifiers": "A source edge, destination edge, step and phase are all existential witnesses for a single choice of graph.",
+      "scope_and_credit": "The quantifiers preserve the separate existence question of Section 10 about a single pair of distinct edge states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero amplitude strictly below unit modulus allows residual amplitude and does not meet the equality. Reverse transfer is a separate direction.",
+      "clause": "directed-edge-evolution",
+      "conclusion": "The equation is from the edge labeled e to the edge labeled f. A unit destination amplitude exhausts the squared norm, which is equivalent to measurement probability one there.",
+      "definitions": "Each single-coordinate function is one at the named edge and zero elsewhere. Matrix power and column multiplication implement repeated discrete evolution.",
+      "dependencies": "The equivalence with measurement probability one uses the source’s unitary model and its squared-modulus measurement rule on page 2.",
+      "hypotheses": "Unitarity of the specified product preserves the norm of the initial coordinate vector. The given phase is required to have modulus one.",
+      "nonvacuity": "The equation constrains all coordinates at the chosen positive step, so the existence of distinct edges alone does not discharge the transfer requirement.",
+      "quantifiers": "For the selected witnesses the target compares the evolved source vector and the scaled destination vector in every edge coordinate.",
+      "scope_and_credit": "The authors ask for exact transfer in the defined discrete bipartite walk. The graph condition for symmetry is a separate question in the preceding paragraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6de71210ca93ad3ed9d107f8decc1bbe4115bbab12267fad85e3714b14b83f6",
+  "repository": "lean4human/L4H-20261211-023008-4B3A-BipartiteWalkPerfectStateTransferMinimumDegree",
+  "reviewer_operation": "site-review-nyXXb74Qd2y4xdxOAhsEHT-SCoKZvyB-C24mC8c7JLo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors’ penultimate paragraph on page 26 poses an existence question for minimum degree at least three. Sections 1 and 2 define the edge-state space, endpoint partitions, orthogonal projections and ordered reflection product. Section 10 supplies the positive discrete step and the direction between coordinate states. Both vertex classes, both degree bounds, the ordered matrix product, distinct edges, positive time, unit phase and full vector equality are anchored to the frozen manuscript and Lean target. The Figure 1 reverse-transfer conjecture and the graph criterion for symmetry occupy the preceding paragraph and have distinct quantifiers.",
+  "source_digest": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27",
+  "target_id": "proposition"
+}

@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite simple bipartite graph $G$ of minimum degree at least three",
+      "id": "finite-bipartite-graph",
+      "lean_fragment": "∃ m n : ℕ, ∃ A : Fin m → Fin n → Bool,\n    let E := {p : Fin m × Fin n // A p.1 p.2 = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vertex in both classes has degree at least three.",
+      "id": "degree-bounds",
+      "lean_fragment": "(∀ x : Fin m, 3 ≤ degreeX x) ∧\n    (∀ y : Fin n, 3 ≤ degreeY y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For edges $a,b$, the entry $P_{a,b}$ is $1/\\deg_G(x)$ when $a,b$ share the endpoint $x\\in X$, and is zero otherwise.",
+      "id": "first-projection",
+      "lean_fragment": "let P : Matrix E E ℂ := fun e f =>\n      if e.val.1 = f.val.1 then (degreeX e.val.1 : ℂ)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entries of $Q$ use the same rule for endpoints in $Y$.",
+      "id": "second-projection",
+      "lean_fragment": "let Q : Matrix E E ℂ := fun e f =>\n      if e.val.2 = f.val.2 then (degreeY e.val.2 : ℂ)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The transition matrix is $U=(2P-I)(2Q-I)$, where $I$ is the identity on the edge space.",
+      "id": "transition-operator",
+      "lean_fragment": "let U : Matrix E E ℂ := ((2 : ℕ) • P - 1) * ((2 : ℕ) • Q - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two distinct edges $e,f\\in E(G)$, a positive integer $k$, and a complex number $\\gamma$ with $|\\gamma|=1$",
+      "id": "transfer-witnesses",
+      "lean_fragment": "∃ e f : E, ∃ k : ℕ, ∃ γ : ℂ,\n      e ≠ f ∧ 0 < k ∧ ‖γ‖ = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$U^k\\mathbf e_e=\\gamma\\mathbf e_f?$$\nHere $U$ is the transition matrix of the bipartite walk on $G$, and $\\mathbf e_e$ and $\\mathbf e_f$ are the coordinate vectors of the two edges in $\\mathbb C^{E(G)}$.",
+      "id": "directed-edge-evolution",
+      "lean_fragment": "(U ^ k).mulVec (Pi.single e (1 : ℂ)) = γ • Pi.single f (1 : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65747557018f282c706d5b7bfcdfe4c0f02a4a20",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes finite simple bipartite graphs by Boolean incidence between their two vertex classes. It specifies the two endpoint projections, the order of their reflections, and exact transfer of edge states up to a unit complex phase at a positive integer step.",
+      "credit": "Qiuting Chen, Chris Godsil, Mariia Sobchuk and Hanmeng Zhan introduced the bipartite walk used here and posed the minimum degree question in Section 10 on page 26 of the first arXiv version of Hamiltonians of Bipartite Walks in 2022.",
+      "motivation": "The authors observed perfect state transfer in bipartite walks on graphs of minimum degree at most two. Their question asks whether exact transfer between distinct edges can also occur when every vertex has at least three incident edges.",
+      "statement": "Does there exist a finite simple bipartite graph $G$ of minimum degree at least three, two distinct edges $e,f\\in E(G)$, a positive integer $k$, and a complex number $\\gamma$ with $|\\gamma|=1$ such that\n$$U^k\\mathbf e_e=\\gamma\\mathbf e_f?$$\nHere $U$ is the transition matrix of the bipartite walk on $G$, and $\\mathbf e_e$ and $\\mathbf e_f$ are the coordinate vectors of the two edges in $\\mathbb C^{E(G)}$.",
+      "title": "Perfect state transfer in bipartite walks on graphs of minimum degree at least three"
+    },
+    "zh": {
+      "contribution": "形式化陈述以两个顶点部之间的布尔邻接关系表示有限简单二部图，同时指定两个端点投影及其反射的乘积顺序。转移要求在正整数步将起始边的坐标态送到目标边的坐标态乘以模为一的复数。",
+      "credit": "Qiuting Chen、Chris Godsil、Mariia Sobchuk 和 Hanmeng Zhan 给出了所用的二部游走模型，并在二〇二二年论文《Hamiltonians of Bipartite Walks》第一版预印本第十节第二十六页提出最小度问题。",
+      "motivation": "作者观察到的二部游走完美态转移都发生在最小度至多为二的图上。原问题询问每个顶点至少关联三条边时，两条不同边的状态之间能否发生精确转移。",
+      "statement": "是否存在有限简单二部图 $G$，其最小度至少为三，并存在两条不同的边 $e,f\\in E(G)$、一个正整数 $k$ 和一个模为一的复数 $\\gamma$，使得\n$$U^k\\mathbf e_e=\\gamma\\mathbf e_f?$$\n其中 $U$ 是 $G$ 上二部游走的转移矩阵，$\\mathbf e_e$ 和 $\\mathbf e_f$ 分别是两条边在 $\\mathbb C^{E(G)}$ 中的坐标向量。",
+      "title": "最小度至少为三的二部图上的二部游走能否实现完美态转移"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023008-4B3A-BipartiteWalkPerfectStateTransferMinimumDegree",
+  "review_scope": {
+    "boundary_cases": "An empty color class gives no edges and cannot supply distinct witnesses. Isolates violate the degree bounds. Time zero is excluded, and exact degree three is included.",
+    "correspondence": {
+      "conclusion": "The proposition asks for witnesses giving equality of the evolved source edge vector and a unit scalar multiple of the destination edge vector.",
+      "correspondence": "Finite vertex indices and a Boolean adjacency give the graph. The two degree counts and shared endpoint conditions give the entries of the two projections. Matrix multiplication and matrix powers implement column evolution, and the equality fixes the transfer direction.",
+      "definitions": "Section 1 uses complex functions on edges, partition projections for the two endpoint classes, and their ordered product of reflections. Section 2 describes the projections using normalized cell indicators.",
+      "hypotheses": "The graph is finite, simple and bipartite in the matrix setting of the paper. Each vertex on either side has degree at least three, and the two edges are distinct with a positive integer step and a unit phase.",
+      "reviewer": "site-review-nyXXb74Qd2y4xdxOAhsEHT-SCoKZvyB-C24mC8c7JLo",
+      "scope": "The target registers the authors’ separate minimum degree existence question. It quantifies graph size, adjacency, edge states, time and phase across the graph model in Section 1.",
+      "source_statement": "The penultimate paragraph of Section 10 on page 26 of arXiv version one asks whether any graph of minimum degree at least three has perfect state transfer in its bipartite walk."
+    },
+    "dependencies": "The source uses the definitions in Sections 1 and 2 and the discrete state convention in Section 10. Lean uses Mathlib for finite indexing, complex norms and matrix operations. The proposition does not rely on the fixed Figure 1 proof.",
+    "domains": "Each finite color class has its own natural size. The edge type consists exactly of pairs whose Boolean entry is true. Matrix entries and edge states are complex, while degrees and the discrete step are natural numbers.",
+    "nonvacuity": "The complete bipartite graph with three vertices in each part satisfies both degree bounds and admits distinct edges and positive steps to test. The transfer equality remains a substantive condition.",
+    "preparer": "site-publication-65747557018f282c706d5b7bfcdfe4c0f02a4a20",
+    "reviewer": "site-review-nyXXb74Qd2y4xdxOAhsEHT-SCoKZvyB-C24mC8c7JLo",
+    "source_sha256": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27",
+    "target_digest": "d94a6085f310e5192f01af238b327116be32bc4b69922d3742d93b116f260449"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qiuting Chen",
+      "Chris Godsil",
+      "Mariia Sobchuk",
+      "Hanmeng Zhan"
+    ],
+    "locator": "Hamiltonians of Bipartite Walks, first arXiv version, Section 10, page 26, penultimate paragraph. The transition matrix and discrete evolution are defined in Section 1, page 2.",
+    "path": "README.md",
+    "prior_credit": "Qiuting Chen, Chris Godsil, Mariia Sobchuk and Hanmeng Zhan posed the minimum degree question and supplied the bipartite walk model in Hamiltonians of Bipartite Walks.",
+    "revision": "65747557018f282c706d5b7bfcdfe4c0f02a4a20",
+    "sha256": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27"
+  },
+  "source_digest": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27",
+  "sources": {
+    "README.md": {
+      "sha256": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ m n : ℕ, ∃ A : Fin m → Fin n → Bool,\n    let E := {p : Fin m × Fin n // A p.1 p.2 = true}\n    let degreeX (x : Fin m) : ℕ :=\n      (Finset.univ.filter (fun y : Fin n => A x y = true)).card\n    let degreeY (y : Fin n) : ℕ :=\n      (Finset.univ.filter (fun x : Fin m => A x y = true)).card\n    let P : Matrix E E ℂ := fun e f =>\n      if e.val.1 = f.val.1 then (degreeX e.val.1 : ℂ)⁻¹ else 0\n    let Q : Matrix E E ℂ := fun e f =>\n      if e.val.2 = f.val.2 then (degreeY e.val.2 : ℂ)⁻¹ else 0\n    let U : Matrix E E ℂ := ((2 : ℕ) • P - 1) * ((2 : ℕ) • Q - 1)\n    (∀ x : Fin m, 3 ≤ degreeX x) ∧\n    (∀ y : Fin n, 3 ≤ degreeY y) ∧\n    ∃ e f : E, ∃ k : ℕ, ∃ γ : ℂ,\n      e ≠ f ∧ 0 < k ∧ ‖γ‖ = 1 ∧\n      (U ^ k).mulVec (Pi.single e (1 : ℂ)) = γ • Pi.single f (1 : ℂ)\n",
+    "state": "preparing",
+    "target_digest": "d94a6085f310e5192f01af238b327116be32bc4b69922d3742d93b116f260449"
+  },
+  "target_id": "proposition"
+}
