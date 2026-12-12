@@ -16,4 +16,4 @@ def wishpool_target_prop : Prop :=
     (∀ y : Fin n, 3 ≤ degreeY y) ∧
     ∃ e f : E, ∃ k : ℕ, ∃ γ : ℂ,
       e ≠ f ∧ 0 < k ∧ ‖γ‖ = 1 ∧
-      (U ^ k).mulVec (Pi.single e (1 : ℂ)) = γ • Pi.single f (1 : ℂ)
+      (U ^ k).mulVec (Pi.single e (1 : ℂ)) = γ • (Pi.single f (1 : ℂ) : E → ℂ)
