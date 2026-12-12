@@ -24,6 +24,30 @@
           "value": "这个问题考察当每个顶点至少关联三条边时，离散二部游走能否将一条边的坐标态完美转移到另一条边的坐标态。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree exactly three qualifies. An empty vertex class leaves no edges to witness transfer. Isolates fail the degree hypothesis and the separate time condition requires a positive step.",
+        "correspondence": {
+          "conclusion": "The evolved source coordinate vector equals the destination coordinate vector multiplied by the chosen unit phase. The result is an existence proposition over one graph and one directed transfer.",
+          "correspondence": "Lean constructs the edge subtype from Boolean adjacency, counts both kinds of neighbors, and uses reciprocal degrees for projection entries. The ordered matrix product and its power act on the source coordinate vector by multiplication before comparison with the scaled destination vector.",
+          "definitions": "Section 1 evolves complex edge states by matrix powers and gives one orthogonal projection for each endpoint partition. Section 2 uses normalized cell indicators. The diagonal blocks of each projection average over incident edges.",
+          "hypotheses": "The finite simple bipartite graph uses the ordinary binary adjacency of the paper. Every vertex in each of its two classes must have at least three incident edges. The transfer witnesses are distinct edges, a positive integer step, and a complex phase of modulus one.",
+          "reviewer": "site-review-00C9Q5eFODaChMZM7T9aQSedE1bE51DXbaIjWjEIXRI",
+          "scope": "This target covers the minimum degree question in its own paragraph. The preceding Figure 1 conjecture concerns specific edge states in a fixed graph and has separate source and catalog coordinates.",
+          "source_statement": "The penultimate paragraph of Section 10 on printed page 26 of arXiv version one asks whether any graph of minimum degree at least three has perfect state transfer in its bipartite walk."
+        },
+        "dependencies": "The mathematical correspondence uses the walk model in Sections 1 and 2 and the transfer convention of Section 10. Lean uses Mathlib for finite sets, complex numbers, matrices and single-coordinate vectors.",
+        "domains": "Vertex classes are independently finite. Edges are pairs with true adjacency. Matrices, states and phases are complex. Vertex degrees and the discrete step count are natural numbers.",
+        "evidence": {
+          "audit_sha256": "7819caebcc91bceeba76596ba5300b775e000c72acb280d59c9ec6e67669ca08",
+          "owner_pull_request": 2,
+          "proposal_sha256": "51880e6f53775f638000bbbe902ba1c7f707b4362bf5a8a24ed8c4c762eb9d94"
+        },
+        "nonvacuity": "The complete bipartite graph with three vertices on each side satisfies the degree bounds and has distinct edge states to test. Admissible graphs still have to satisfy the directed transfer equality.",
+        "preparer": "site-publication-070432e914f19a777ee621100d95adfbc5c7c208",
+        "reviewer": "site-review-00C9Q5eFODaChMZM7T9aQSedE1bE51DXbaIjWjEIXRI",
+        "source_sha256": "4b057b80cb40495b551465f02e1dc99e03e19315720a848a82c8624557f418c8",
+        "target_digest": "1bf896473273ac983a8875cf78bfab6f5bb1d1c8bdc963623d7edb64c2ed5ff5"
+      },
       "source": {
         "authors": [
           "Qiuting Chen",
@@ -37,7 +61,7 @@
         "revision": "070432e914f19a777ee621100d95adfbc5c7c208",
         "sha256": "4b057b80cb40495b551465f02e1dc99e03e19315720a848a82c8624557f418c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bf896473273ac983a8875cf78bfab6f5bb1d1c8bdc963623d7edb64c2ed5ff5"
     }
   }
