@@ -34,11 +34,11 @@
         "locator": "Hamiltonians of Bipartite Walks, first arXiv version, Section 10, page 26, penultimate paragraph. The transition matrix and discrete evolution are defined in Section 1, page 2.",
         "path": "README.md",
         "prior_credit": "Qiuting Chen, Chris Godsil, Mariia Sobchuk and Hanmeng Zhan posed the minimum degree question and supplied the bipartite walk model in Hamiltonians of Bipartite Walks.",
-        "revision": "65747557018f282c706d5b7bfcdfe4c0f02a4a20",
-        "sha256": "74c201457a2eaed186e0b9fd3bf9d9fc49bb60c6f4f6dad3881e0a6baa969c27"
+        "revision": "070432e914f19a777ee621100d95adfbc5c7c208",
+        "sha256": "4b057b80cb40495b551465f02e1dc99e03e19315720a848a82c8624557f418c8"
       },
       "state": "preparing",
-      "target_digest": "d94a6085f310e5192f01af238b327116be32bc4b69922d3742d93b116f260449"
+      "target_digest": "1bf896473273ac983a8875cf78bfab6f5bb1d1c8bdc963623d7edb64c2ed5ff5"
     }
   }
 }
