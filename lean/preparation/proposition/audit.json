@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If either class is empty then the edge subtype is empty and the later distinct-edge existential is unsatisfiable.",
+      "clause": "finite-bipartite-graph",
+      "conclusion": "An eligible graph has an edge subtype on which the two projections and coordinate states are defined.",
+      "definitions": "Independent finite index types represent the disjoint classes. Each true Boolean entry corresponds to exactly one edge joining its indices.",
+      "dependencies": "Enumerating the two color classes of a finite graph transports its adjacency and edge-state coordinates to the finite index types.",
+      "hypotheses": "Both vertex classes are finite and adjacency is binary across them, matching the finite edge matrices and ordinary adjacency in the paper.",
+      "nonvacuity": "Three indices on each side with all entries true yield nine distinct edges and an admissible degree bound.",
+      "quantifiers": "Lean existentially chooses the two class sizes and then the Boolean adjacency relation, so one graph can witness the question.",
+      "scope_and_credit": "Section 1 defines the walk of the four authors on a bipartite graph. Section 2 writes its incidence across the parts as a binary matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex has an empty neighbor filter and degree zero, which fails the subsequent lower bound.",
+      "clause": "degree-counts",
+      "conclusion": "The two degree functions provide both the integer minimum degree tests and the block sizes used in the projections.",
+      "definitions": "Filtering opposite-side vertices by true adjacency and taking the cardinality counts the incident edges of that vertex.",
+      "dependencies": "Finite sets enumerate opposite-side indices and use the same Boolean adjacency that defines the edge subtype.",
+      "hypotheses": "A Boolean entry represents one edge at most, so the neighbor count is the incident-edge count on either side.",
+      "nonvacuity": "A vertex adjacent to all three vertices of a three-element opposite class has count exactly three.",
+      "quantifiers": "For any selected first or second side vertex, the relevant count ranges over the entire opposite vertex class.",
+      "scope_and_credit": "The lower degree requirement comes from the original authors and the explicit cardinalities implement their graph degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero, one and two violate the relevant conjunct, and any empty graph fails the distinct-edge requirement.",
+      "clause": "degree-bounds",
+      "conclusion": "The two conjuncts require degree at least three throughout the graph and admit graphs with degree exactly three.",
+      "definitions": "The minimum degree condition is expressed by a lower bound on each of the two finite neighbor-cardinality functions.",
+      "dependencies": "Both universal comparisons depend on the cardinalities of the adjacency filters for the same chosen graph.",
+      "hypotheses": "For a graph with edge witnesses the degrees are taken over all vertices, including vertices outside the transfer component.",
+      "nonvacuity": "Each of the six vertices of the complete bipartite graph on two three-element parts has degree exactly three.",
+      "quantifiers": "Once the graph is chosen, Lean checks every vertex in the first class and every vertex in the second class.",
+      "scope_and_credit": "The two bounds express the degree threshold of the independent existence question on page 26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge in a row guarantees its endpoint has at least one incident edge, so the reciprocal degree is defined on the relevant block.",
+      "clause": "first-projection",
+      "conclusion": "The first matrix averages entries within each first-endpoint block and has zero entries between distinct blocks.",
+      "definitions": "The normalized indicator of a first-endpoint block of size d has coefficient one over the square root of d on its block. Its outer product has coefficient one over d there.",
+      "dependencies": "The entries use first endpoints and the first degree counts. The normalized indicators follow the projection construction in Sections 1 and 2.",
+      "hypotheses": "Sharing the first endpoint places both edges in the same block. The incident edge set of that endpoint has cardinality equal to its degree.",
+      "nonvacuity": "Two distinct incident edges in a degree-three block contribute the same one-third coefficient as a diagonal entry in that block.",
+      "quantifiers": "The formula assigns an entry for each ordered pair of row and column edges of the chosen graph.",
+      "scope_and_credit": "This is the first endpoint projection of the authors’ walk, which applies to all candidate graphs in the existence problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every second endpoint of a row edge belongs to a nonempty cell, so its degree denominator is positive.",
+      "clause": "second-projection",
+      "conclusion": "The entry is the reciprocal of the second endpoint degree inside a cell and zero across cells.",
+      "definitions": "The second endpoint partitions the edges into disjoint cells whose normalized indicator outer products give the reciprocal-degree entries.",
+      "dependencies": "The construction uses the second endpoint and counts first-side neighbors through the same adjacency relation.",
+      "hypotheses": "Edges share the second cell exactly when their second endpoints are equal. The second degree function gives the size of this cell.",
+      "nonvacuity": "The second endpoint blocks of the complete bipartite graph on two sets of size three each have three edges.",
+      "quantifiers": "The formula for the second matrix also ranges over every row edge and every column edge.",
+      "scope_and_credit": "The second projection comes from the other endpoint partition in the original authors’ Section 1 walk model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula applies to arbitrary degrees satisfying the bound, including unequal sizes of endpoint blocks.",
+      "clause": "transition-operator",
+      "conclusion": "The product puts the first endpoint reflection on the left and the second on the right, preserving their action order on column vectors.",
+      "definitions": "Twice each orthogonal projection minus the identity reflects across the corresponding subspace of block-constant edge functions.",
+      "dependencies": "Matrix scalar multiplication by the natural number two, the matrix identity and matrix products implement the two reflections and their ordered composition.",
+      "hypotheses": "The two reflections operate on the same complex edge space and use the identity matrix on that space.",
+      "nonvacuity": "The graph degree bounds leave a genuine product of two specified reflections whose powers determine the potential transfer.",
+      "quantifiers": "For each choice of graph and its endpoint projections, the let expression specifies a single matrix for all potential witnesses.",
+      "scope_and_credit": "The product is the defining formula on page 2 of the first arXiv version, in Section 1 of the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero step and repeated edge are excluded. The first step and either real unit phase are allowed.",
+      "clause": "transfer-witnesses",
+      "conclusion": "One set of witnesses must satisfy all three side conditions together with the directed evolution equality.",
+      "definitions": "A state is indexed by an edge subtype element, the step is a natural number, and the phase is a complex number with norm one.",
+      "dependencies": "The edge type comes from the chosen adjacency, and the complex norm represents the modulus in the transfer condition.",
+      "hypotheses": "The conjuncts impose distinct edges, strict positivity of the step and unit modulus of the phase.",
+      "nonvacuity": "For a graph meeting the degree bounds there can be distinct edges, and positive steps and unit complex numbers are available.",
+      "quantifiers": "The source edge, destination edge, step and phase are existentially chosen after fixing the graph.",
+      "scope_and_credit": "This is the off-diagonal discrete-time transfer convention used by the authors in Section 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the unitary walk, norm one at the destination coordinate forces all other coordinates to vanish. The phase is the resulting destination amplitude.",
+      "clause": "directed-edge-evolution",
+      "conclusion": "The matrix power acts by column multiplication on the source vector. The right side is the destination vector scaled by the phase, giving transfer probability one.",
+      "definitions": "Each single-coordinate vector has a one at its designated edge and zero at every other edge. The revised annotation fixes the destination vector type.",
+      "dependencies": "The equality uses the edge-indexed matrix power, pointwise complex scalar multiplication, and the same edge space for both vectors.",
+      "hypotheses": "The hypotheses require a positive step and unit phase for a pair of distinct edges in the chosen graph.",
+      "nonvacuity": "Full vector equality imposes amplitude one in modulus at the destination for the chosen step and suppresses all other edge coordinates.",
+      "quantifiers": "The equality is imposed for the one chosen source, destination, step and phase and holds in every edge coordinate.",
+      "scope_and_credit": "The minimum degree question asks for the existence of a directed transfer in some eligible graph. The frozen type annotation specifies the vector space from Section 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51880e6f53775f638000bbbe902ba1c7f707b4362bf5a8a24ed8c4c762eb9d94",
+  "repository": "lean4human/L4H-20261211-023008-4B3A-BipartiteWalkPerfectStateTransferMinimumDegree",
+  "reviewer_operation": "site-review-00C9Q5eFODaChMZM7T9aQSedE1bE51DXbaIjWjEIXRI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 10, page 26, lines 1273 through 1277 gives the minimum degree existence question. Section 1, page 2 gives the ordered reflections and complex column-vector evolution. Section 2 gives normalized cell indicators and binary cross-part incidence. Together they account for the two graph classes, both universal degree bounds, the projection entries and reflection order, and the existential witnesses and directed equality. The separate Figure 1 conjecture and the question for a criterion for transfer symmetry have their own text on page 26.",
+  "source_digest": "4b057b80cb40495b551465f02e1dc99e03e19315720a848a82c8624557f418c8",
+  "target_id": "proposition"
+}
